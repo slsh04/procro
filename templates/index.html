@@ -1,19 +1,64 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>Web Proxy</title>
+    <meta charset="UTF-8">
+    <title>Веб-прокси на Flask</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        input { width: 400px; padding: 8px; }
-        button { padding: 8px 16px; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-top: 0;
+        }
+        input {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .note {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
     </style>
 </head>
 <body>
-    <h1>Простой веб-прокси</h1>
-    <form action="/proxy" method="get">
-        <input type="text" name="url" placeholder="Введите URL, например https://example.com" size="50">
-        <button type="submit">Перейти</button>
-    </form>
-    <p><small>Примечание: контент будет загружен через этот прокси-сервер.</small></p>
+    <div class="container">
+        <h1>🔁 Веб-прокси</h1>
+        <p>Введите URL сайта, который хотите открыть через прокси:</p>
+        <form action="/proxy" method="get">
+            <input type="text" name="url" placeholder="https://example.com" required>
+            <button type="submit">Перейти</button>
+        </form>
+        <div class="note">
+            <strong>Примечание:</strong> контент будет загружаться с нашего сервера, а не напрямую с указанного адреса.
+            Это позволяет обходить ограничения CORS и некоторые блокировки.
+        </div>
+    </div>
 </body>
 </html>
